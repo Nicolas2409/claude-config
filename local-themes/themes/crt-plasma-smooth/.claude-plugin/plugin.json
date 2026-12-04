@@ -1,0 +1,8 @@
+{
+  "name": "crt-plasma-smooth",
+  "version": "0.1.1",
+  "description": "CRT Plasma (ClaudeFolio, MIT) tuned: the pointer wave fades out on fast moves so the app never freezes it for flashing, a tighter wave radius, and the plasma worked out once per chunky pixel.",
+  "author": { "name": "ClaudeFolio (modified)", "url": "https://claudefolio.com" },
+  "license": "MIT",
+  "keywords": ["theme", "backdrop"]
+}

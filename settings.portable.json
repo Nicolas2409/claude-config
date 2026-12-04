@@ -1,0 +1,84 @@
+{
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_EFFORT": "medium"
+  },
+  "model": "opus",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"{{HOME}}\\.claude\\hooks\\guard-read.js\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"{{HOME}}\\.claude\\hooks\\guard-write.js\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "codex@openai-codex": true,
+    "frontend-design@anthropic-plugin-directory": true,
+    "superpowers@anthropic-plugin-directory": true,
+    "impeccable@impeccable": true,
+    "crt-plasma@claudefolio-themes": false,
+    "holo-damascus@holo-damascus": false,
+    "crt-plasma-smooth@local-themes": true
+  },
+  "extraKnownMarketplaces": {
+    "openai-codex": {
+      "source": {
+        "source": "github",
+        "repo": "openai/codex-plugin-cc"
+      }
+    },
+    "impeccable": {
+      "source": {
+        "source": "github",
+        "repo": "pbakaus/impeccable"
+      }
+    },
+    "claudefolio-themes": {
+      "source": {
+        "source": "github",
+        "repo": "claudefoliothemes/claude-code-themes"
+      }
+    },
+    "holo-damascus": {
+      "source": {
+        "source": "github",
+        "repo": "bassonrichard/holo-damascus"
+      }
+    },
+    "local-themes": {
+      "source": {
+        "source": "directory",
+        "path": "{{HOME}}\\.claude\\local-themes"
+      }
+    }
+  },
+  "modelSettings": {
+    "claude-opus-5": {
+      "effortLevel": "high"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    }
+  },
+  "advisorModel": "fable",
+  "autoUpdatesChannel": "latest",
+  "theme": "dark",
+  "switchModelsOnFlag": false,
+  "agentPushNotifEnabled": true
+}

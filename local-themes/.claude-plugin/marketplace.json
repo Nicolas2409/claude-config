@@ -1,0 +1,5 @@
+{
+  "name": "local-themes",
+  "owner": { "name": "local" },
+  "plugins": [{ "name": "crt-plasma-smooth", "source": "./themes/crt-plasma-smooth" }]
+}
